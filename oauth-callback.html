@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Connected | Beautiful Women Style</title>
+<link rel="stylesheet" href="/assets/css/style.css">
+<style>html,body{background:#ffffff;color-scheme:light}</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="site-title" href="/index.html">Beautiful Women Style</a>
+  <p class="site-byline">by Alisha</p>
+</header>
+<main class="container">
+  <h1>Connected</h1>
+  <p id="status">Finishing the connection…</p>
+  <p>Authorization code:</p>
+  <pre id="code" style="word-break:break-all;white-space:pre-wrap;background:#f4f4f4;padding:12px;border-radius:8px;">(waiting…)</pre>
+  <p id="hint"></p>
+</main>
+<script>
+(function () {
+  var q = new URLSearchParams(window.location.search);
+  var code = q.get("code"), err = q.get("error"), state = q.get("state");
+  var status = document.getElementById("status");
+  var codeEl = document.getElementById("code");
+  var hint = document.getElementById("hint");
+  if (err) {
+    status.textContent = "Connection failed: " + err + (q.get("error_description") ? " — " + q.get("error_description") : "");
+    codeEl.textContent = "(no code returned)";
+  } else if (code) {
+    status.textContent = "Pinterest connected successfully. You can close this page.";
+    codeEl.textContent = code;
+    hint.textContent = state ? ("State: " + state) : "";
+  } else {
+    status.textContent = "No authorization code in this link. Please start the connection again from Pinterest.";
+    codeEl.textContent = "(no code returned)";
+  }
+})();
+</script>
+</body>
+</html>
